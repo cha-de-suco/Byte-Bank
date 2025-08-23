@@ -1,8 +1,10 @@
-function formatarMoeda(valor: number): string {
+import { FormatoData } from "../types/formatoData.js"
+
+export function formatarMoeda(valor: number): string {
     return valor.toLocaleString("pt-BR", {style: "currency", currency: "BRL"})
 }
 
-function formatarDate(data:Date, formato: FormatoData = FormatoData.PADRAO): string {
+export function formatarDate(data:Date, formato: FormatoData = FormatoData.PADRAO): string {
     if (formato === FormatoData.DIA_SEMANA_DIA_MES_ANO) {
         return data.toLocaleDateString("pt-br", {
             weekday: "long",
@@ -19,3 +21,4 @@ function formatarDate(data:Date, formato: FormatoData = FormatoData.PADRAO): str
     
     return data.toLocaleDateString("pt-br")
     }
+
